@@ -24,12 +24,6 @@
   @keyframes hb{0%,100%{transform:scale(1)}12%{transform:scale(1.05)}24%{transform:scale(1)}36%{transform:scale(1.03)}}
   #mute{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:5;width:40px;height:40px;border-radius:50%;
     border:1px solid #ffffff30;background:#ffffff12;color:#fff;font-size:17px;display:none;align-items:center;justify-content:center;cursor:pointer}
-  #title{position:fixed;left:0;right:0;top:calc(max(18px,env(safe-area-inset-top)) + 5.5vh);z-index:2;text-align:center;pointer-events:none;
-    font-family:"Marck Script","Segoe Script",cursive;font-size:clamp(46px,13vw,84px);color:#fff4f8;letter-spacing:1px;
-    text-shadow:0 0 10px #ff7aa8,0 0 28px #ff3d7faa,0 0 60px #ff3d7f66;opacity:0;filter:blur(14px);transform:translateY(-14px) scale(.96)}
-  #title.on{animation:tin 2.6s cubic-bezier(.2,.7,.2,1) 1.6s forwards, glow 4s ease-in-out 4.2s infinite}
-  @keyframes tin{to{opacity:1;filter:blur(0);transform:none}}
-  @keyframes glow{50%{text-shadow:0 0 14px #ff9ec0,0 0 36px #ff3d7fcc,0 0 80px #ff3d7f88}}
   @keyframes bl{50%{opacity:0}}
   @keyframes gl{
     0%{clip-path:inset(0);transform:none;filter:none}
@@ -57,10 +51,10 @@
   #letter::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 62% at 50% 50%,#0000 72%,#a9c8ff1f 92%,#dce9ff33 100%),
     radial-gradient(ellipse 34% 9% at 27% 5%,#ffffff26,#0000 100%)}
   #lc{position:absolute;inset:0;width:100%;height:100%}
-  #ltxt{position:absolute;left:0;right:0;top:44%;margin:auto;width:min(86vw,600px);text-align:center;font-family:"Marck Script","Segoe Script",cursive;color:#fff6e2;
-    word-spacing:-.07em}
-  #ltxt p{filter:drop-shadow(0 0 7px #ffae4a99) drop-shadow(0 1px 2px #0008);margin:0 0 .45em;font-size:clamp(25px,min(7.1vw,3.9vh),36px);line-height:1.24}
-  #ltxt p.big{font-size:clamp(30px,min(8.6vw,4.7vh),46px);line-height:1.15;color:#ffe2a6}
+  #ltxt{position:absolute;left:0;right:0;margin:auto;width:min(74vw,500px);display:flex;flex-direction:column;justify-content:center;text-align:center;
+    font-family:"Marck Script","Segoe Script",cursive;color:#3b1f10;word-spacing:-.07em}
+  #ltxt p{margin:0 0 .4em;font-size:clamp(21px,min(7.7vw,4vh),38px);line-height:1.2} #ltxt p:last-child{margin:0}
+  #ltxt p.big{font-size:clamp(25px,min(8.9vw,4.8vh),46px);line-height:1.12;color:#7d1420}
   #ltxt span{display:inline-block;padding:.25em .14em;margin:-.25em -.14em;--p:-30%;-webkit-mask-image:linear-gradient(90deg,#000 var(--p),#0000 calc(var(--p) + 28%));mask-image:linear-gradient(90deg,#000 var(--p),#0000 calc(var(--p) + 28%))}
   #ltxt.off{opacity:0;filter:blur(10px);transform:translateY(-14px);transition:all .45s}
   #lhint,#lback{position:absolute;left:50%;bottom:calc(max(26px,env(safe-area-inset-bottom)) + 20px);transform:translateX(-50%);opacity:0;transition:opacity .8s;font:24px/1 "Marck Script","Segoe Script",cursive;white-space:nowrap;color:#1c2a5a}
@@ -81,7 +75,6 @@
 <body>
 <canvas id="c"></canvas>
 <div id="vig"></div>
-<div id="title">о нас?</div>
 <div id="term"><pre id="out"></pre>
 </div>
 <button id="ballBtn" aria-label="Sharni ochish"><b></b><span>sharni och</span></button>
@@ -729,7 +722,7 @@ function logs(html) {
       if (p >= 100) { clearInterval(id); setTimeout(() => {
         if (!window.startBloom) { out.innerHTML += "\n<span class='err'>[ XATO ] internet aloqasini tekshiring va sahifani yangilang</span>"; return; }
         typingStop(); if (AC) impact();
-        term.classList.add("glitch"); window.startBloom(); document.getElementById("title").classList.add("on");
+        term.classList.add("glitch"); window.startBloom();
         setTimeout(() => term.classList.add("gone"), 950); }, 160); }
     }, 45);
   })();
@@ -753,7 +746,7 @@ let lw = 0, lh = 0, lp = 1, bg = null, page = -1, words = [], wAt = 0, lOpen = f
 const NPT = 1000, pts = [], sparks = [], flakes = [];
 const sprite = (rgb) => { const c = document.createElement("canvas"); c.width = c.height = 32; const g = c.getContext("2d"), r = g.createRadialGradient(16, 16, 0, 16, 16, 16);
   r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(.22, `rgba(${rgb},.85)`); r.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = r; g.fillRect(0, 0, 32, 32); return c; };
-const SPR = [sprite("255,205,120"), sprite("255,150,185"), sprite("175,210,255")];
+const SPR = [sprite("255,205,120"), sprite("255,150,185"), sprite("175,210,255"), sprite("255,110,30")];
 
 function landscape() {                                  // orqa fon: oy, qorli tepaliklar, archalar, chirog'i yoniq uycha
   bg = document.createElement("canvas"); bg.width = lw * lp; bg.height = lh * lp; const g = bg.getContext("2d"); g.scale(lp, lp);
@@ -776,13 +769,47 @@ function landscape() {                                  // orqa fon: oy, qorli t
   for (const [x, k] of [[.07, .12], [.17, .085], [.26, .06], [.87, .07], [.95, .11]]) tree(lw * x, h2(lw * x) + 8, lh * k, "#1b2750");
   hill(lh * .955, lh * .012, 4, .6, "#e6edff", "#a5b1de");
 }
+let paper = null, PB = null, edge = [], paperT = 0;
+const EMB = sprite("255,110,30");
+function makePaper() {                                  // eski qog'oz: chetlari notekis kuygan, qoraygan
+  const w = Math.min(lw * .95, 640), top = lh * .345, bot = Math.min(lh * .885, lh - 100), h = bot - top, k = Math.min(lp, 1.5), W = Math.round(w * k), H = Math.round(h * k);
+  PB = { x: (lw - w) / 2, y: top, w, h }; TXT_EL.style.top = top + h * .07 + "px"; TXT_EL.style.height = h * .86 + "px";
+  paper = document.createElement("canvas"); paper.width = W; paper.height = H; const g = paper.getContext("2d"), im = g.createImageData(W, H), D = im.data; edge = [];
+  const hs = (x, y) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) | 0; n = Math.imul(n ^ n >>> 13, 1274126177); return ((n ^ n >>> 16) >>> 0) / 4294967296; };
+  const vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let u = x - i, v = y - j; u *= u * (3 - 2 * u); v *= v * (3 - 2 * v);
+    const a = hs(i, j), b = hs(i + 1, j), c = hs(i, j + 1), d = hs(i + 1, j + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
+  const st = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const x = i / k, y = j / k, dx = Math.min(x, w - x), dy = Math.min(y, h - y), n1 = vn(x / 46 + 3, y / 46), n2 = vn(x / 15, y / 15 + 9), n3 = vn(x / 4.5 + 7, y / 4.5);
+    const cr = 34, d0 = dx < cr && dy < cr ? cr - Math.hypot(cr - dx, cr - dy) : Math.min(dx, dy);      // burchaklari ko'proq kuygan
+    const e = d0 - 3 - n1 * 17 - n2 * 7 - n3 * 2.5, o = (j * W + i) * 4; if (e <= 0) continue;
+    if (e < .9 && Math.random() < .16) edge.push({ x: x / w, y: y / h, q: Math.random() * 6.3, f: .8 + Math.random() * 2.2, r: 2 + Math.random() * 4 });
+    const m = vn(x / 90, y / 90 + 20) * .6 + vn(x / 28 + 40, y / 28) * .4, f = (vn(x / 1.6, y / 1.6) - .5) * 9 + (vn(x / 22, y / 1.3) - .5) * 7;
+    let r = 239 - m * 26 + f, gg = 218 - m * 36 + f, b = 176 - m * 46 + f;
+    const w1 = 24 + n1 * 30, br = 1 - st(3, w1, e + n2 * 6), ch = 1 - st(1, 8 + n2 * 9, e);              // jigarrang kuyish, so'ng ko'mir
+    r += (122 - r) * br * .82; gg += (68 - gg) * br * .88; b += (26 - b) * br * .9;
+    r += (20 - r) * ch; gg += (12 - gg) * ch; b += (9 - b) * ch;
+    D[o] = r; D[o + 1] = gg; D[o + 2] = b; D[o + 3] = 255 * Math.min(1, e * 1.2);
+  }
+  g.putImageData(im, 0, 0);
+}
+function drawPaper(T, dt) {
+  paperT += dt; const k = Math.min(1, Math.max(0, (paperT - .15) / 1.1)), s = 1 - Math.pow(1 - k, 3); if (k <= 0) return;
+  const cx = PB.x + PB.w / 2, cy = PB.y + PB.h / 2; LX.save(); LX.translate(cx, cy + (1 - s) * lh * .3); LX.rotate((1 - s) * -.35); LX.scale(.35 + .65 * s, .35 + .65 * s); LX.translate(-PB.w / 2, -PB.h / 2);
+  LX.globalAlpha = s; LX.shadowColor = "rgba(0,0,0,.55)"; LX.shadowBlur = 26 * lp; LX.shadowOffsetY = 10 * lp; LX.drawImage(paper, 0, 0, PB.w, PB.h); LX.shadowColor = "transparent";
+  LX.globalCompositeOperation = "lighter"; const hot = 1.1 - .55 * Math.min(1, paperT / 5);              // cho'g'lar: avval kuchli, keyin miltillab turadi
+  for (const e of edge) { const a = Math.sin(T * e.f + e.q) * .5 + .5 - (1 - hot) * .8; if (a <= .02) continue; LX.globalAlpha = Math.min(1, a * hot) * s; const r = e.r; LX.drawImage(EMB, e.x * PB.w - r, e.y * PB.h - r, r * 2, r * 2); }
+  LX.restore();
+  if (k === 1 && edge.length && Math.random() < dt * (paperT < 4 ? 26 : 7)) { const e = edge[Math.random() * edge.length | 0];
+    sparks.push({ x: PB.x + e.x * PB.w, y: PB.y + e.y * PB.h, vx: (Math.random() - .5) * 26, vy: -20 - Math.random() * 40, l: 1, k: .5 + Math.random() * .4, c: 3, r: 1.5 + Math.random() * 2, g: -22 }); }
+}
 function layout() {
-  lp = Math.min(devicePixelRatio || 1, 2); lw = innerWidth; lh = innerHeight; LC.width = lw * lp; LC.height = lh * lp; landscape();
+  lp = Math.min(devicePixelRatio || 1, 2); lw = innerWidth; lh = innerHeight; LC.width = lw * lp; LC.height = lh * lp; landscape(); makePaper();
   flakes.length = 0; for (let i = 0; i < 90; i++) flakes.push({ x: Math.random() * lw, y: Math.random() * lh, r: .7 + Math.random() * 2.3, p: Math.random() * 6 });
   if (page >= 0) { shape(LETTER[page][0]); measure(); }
 }
 function shape(kind) {                                  // shaklni chizib, zarralarga manzil beramiz
-  const w = Math.round(Math.min(lw * .84, 520)), h = Math.round(Math.min(lh * .28, 300)), c = document.createElement("canvas"); c.width = w; c.height = h;
+  const w = Math.round(Math.min(lw * .84, 520)), h = Math.round(Math.min(lh * .24, 270)), c = document.createElement("canvas"); c.width = w; c.height = h;
   const g = c.getContext("2d", { willReadFrequently: true }), m = Math.min(w, h) / 2 * .95; g.fillStyle = g.strokeStyle = "#fff"; g.lineCap = g.lineJoin = "round";
   if (kind === "name" || kind === "year") {
     const t = kind === "name" ? "Rayxon" : "2027"; g.textAlign = "center"; g.textBaseline = "middle"; let fs = h * .95; g.font = fs + "px " + HAND;
@@ -796,14 +823,14 @@ function shape(kind) {                                  // shaklni chizib, zarra
   }
   const d = g.getImageData(0, 0, w, h).data, L = [];
   for (let y = 0; y < h; y += 1) for (let x = 0; x < w; x += 1) if (d[(y * w + x) * 4 + 3] > Math.random() * 255 + 4) L.push(x, y);
-  const ox = (lw - w) / 2, oy = lh * .27 - h / 2, col = { heart: 1, flower: 1, snow: 2 }[kind] ?? 0;
+  const ox = (lw - w) / 2, oy = lh * .205 - h / 2, col = { heart: 1, flower: 1, snow: 2 }[kind] ?? 0;
   for (const p of pts) { const i = (Math.random() * L.length / 2 | 0) * 2; p.tx = ox + L[i]; p.ty = oy + L[i + 1]; p.c = Math.random() < .8 ? col : 0; p.d = Math.random() * .7; }
 }
 function boom(x, y, n, sp, col) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = sp * (.35 + Math.random() * .65); sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, k: .55 + Math.random() * .5, c: col, r: 3 + Math.random() * 5, g: 60 }); } }
 function setP(w, p) { w.el.style.setProperty("--p", p.toFixed(1) + "%"); }
 function measure() { for (const w of words) { const r = w.el.getBoundingClientRect(); w.x = r.left; w.y = r.top + r.height * .56; w.w = r.width; } }
 function showPage(n) {
-  page = n; const [kind, lines] = LETTER[n]; shape(kind); words = []; TXT_EL.textContent = ""; let t = n === 0 ? 1.5 : 1.0;
+  page = n; const [kind, lines] = LETTER[n]; shape(kind); words = []; TXT_EL.textContent = ""; let t = n === 0 ? 1.9 : 1.0;
   lines.forEach((ln, i) => { const p = document.createElement("p"); if (i === 0 || n === LETTER.length - 1) p.className = "big";
     ln.split(" ").forEach((s, j) => { if (j) p.append(" "); const e = document.createElement("span"); e.textContent = s; p.append(e); const d = .1 + s.length * .042; words.push({ el: e, a: t, d }); t += d; });
     t += .35; TXT_EL.append(p); });
@@ -824,6 +851,7 @@ function drawLetter(now) {
   const dt = Math.min(.05, (now - lLast) / 1000), T = now / 1000; pageT += Math.min(.3, Math.max(0, now - lLast) / 1000); lLast = now;
   LX.setTransform(lp, 0, 0, lp, 0, 0); LX.globalAlpha = 1; LX.globalCompositeOperation = "source-over"; LX.drawImage(bg, 0, 0, lw, lh);
   LX.fillStyle = "#fff"; for (const f of flakes) { f.y += dt * (14 + f.r * 16); f.x += Math.sin(T * .7 + f.p) * dt * 14; if (f.y > lh + 4) { f.y = -4; f.x = Math.random() * lw; } LX.globalAlpha = .18 + f.r * .2; LX.beginPath(); LX.arc(f.x, f.y, f.r, 0, 7); LX.fill(); }
+  drawPaper(T, dt);
   LX.globalCompositeOperation = "lighter";
   for (const p of pts) {                                // prujina bilan manziliga tortiladi
     const on = pageT > p.d && !moving; if (on) { p.vx += (p.tx - p.x) * 26 * dt; p.vy += (p.ty - p.y) * 26 * dt; } const fr = Math.exp(-(on ? 6.5 : 1.6) * dt); p.vx *= fr; p.vy *= fr; p.x += p.vx * dt; p.y += p.vy * dt;
@@ -832,12 +860,12 @@ function drawLetter(now) {
   if (!wDone && page >= 0) {                            // nur qalam: so'zma-so'z yozadi
     let all = true;
     for (const w of words) { const k = (pageT - w.a) / w.d; if (k <= 0) { all = false; break; } if (w.done) continue; setP(w, -30 + 160 * Math.min(1, k));
-      if (k >= 1) w.done = true; else { all = false; const x = w.x + w.w * Math.min(1, Math.max(0, k * 1.25 - .1)), y = w.y + Math.sin(k * 14) * 7; LX.globalAlpha = 1; LX.drawImage(SPR[0], x - 17, y - 17, 34, 34);
-        if (Math.random() < .7) sparks.push({ x, y, vx: (Math.random() - .5) * 50, vy: 10 + Math.random() * 40, l: 1, k: 1.1, c: 0, r: 1.5 + Math.random() * 2.5, g: 40 }); } }
+      if (k >= 1) w.done = true; else { all = false; const x = w.x + w.w * Math.min(1, Math.max(0, k * 1.25 - .1)), y = w.y + Math.sin(k * 14) * 7; LX.globalAlpha = 1; LX.drawImage(SPR[3], x - 15, y - 15, 30, 30);
+        if (Math.random() < .7) sparks.push({ x, y, vx: (Math.random() - .5) * 50, vy: 10 + Math.random() * 40, l: 1, k: 1.1, c: 3, r: 1.5 + Math.random() * 2.5, g: 40 }); } }
     if (all) finishPage();
   }
   if (wDone && page === LETTER.length - 1 && pageT > nextFw) {   // yakun: mushakbozlik
-    nextFw = pageT + .55 + Math.random() * .7; boom(lw * (.12 + Math.random() * .76), lh * (.07 + Math.random() * .34), 60, Math.min(lw, 600) * .42, Math.random() * 3 | 0);
+    nextFw = pageT + .55 + Math.random() * .7; boom(lw * (.12 + Math.random() * .76), lh * (.05 + Math.random() * .25), 60, Math.min(lw, 600) * .42, Math.random() * 3 | 0);
     if (AC) { const t = AC.currentTime; air(t, 1.2, 900, .035, .9, "lowpass"); tone(t + .05, NOTE(CM_ARP[Math.random() * 8 | 0] + 24), { peak: .014, dec: .8, echo: .8 }); }
   }
   for (let i = sparks.length - 1; i >= 0; i--) { const s = sparks[i]; s.l -= dt * s.k; if (s.l <= 0) { sparks.splice(i, 1); continue; } const fr = Math.exp(-1.7 * dt); s.vx *= fr; s.vy = s.vy * fr + s.g * dt; s.x += s.vx * dt; s.y += s.vy * dt;
@@ -847,7 +875,7 @@ function openLetter() {
   if (!window.openBall || !window.openBall()) return;
   if (AC) { const t = AC.currentTime; [60, 63, 67, 70, 72, 75, 79, 84, 87, 91].forEach((n, i) => tone(t + i * .13, NOTE(n + 12), { peak: .03 + i * .005, dec: 1.4, echo: .8 })); air(t + .2, 1.8, 3500, .05, 1.2); }
   setTimeout(() => {
-    LT.style.display = "block"; void LT.offsetWidth; LT.className = "on"; lOpen = true; page = -1; layout(); sparks.length = 0; pts.length = 0;
+    LT.style.display = "block"; void LT.offsetWidth; LT.className = "on"; lOpen = true; page = -1; paperT = -.4; layout(); sparks.length = 0; pts.length = 0;
     for (let i = 0; i < NPT; i++) { const a = Math.random() * 6.283, v = 200 + Math.random() * 700; pts.push({ x: lw / 2, y: lh / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v, tx: 0, ty: 0, c: 0, d: 0, r: 1.6 + Math.random() * 2.6, f: 1 + Math.random() * 3, q: Math.random() * 6 }); }
     if (AC) impact(); showPage(0); pageT = -.3; lLast = performance.now(); lRaf = requestAnimationFrame(drawLetter); setTimeout(() => lOpen && window.pauseBloom(true), 1300);
   }, 1350);
